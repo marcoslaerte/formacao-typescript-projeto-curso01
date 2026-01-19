@@ -24,6 +24,11 @@ elementoFormulario.addEventListener("submit", function (event) {
         SaldoComponent.atualizar();
         ExtratoComponent.atualizar();
         elementoFormulario.reset();
+        console.log(`
+            Depósitos: ${Conta.agruparTransacoes().totalDepositos},
+            Transferências: ${Conta.agruparTransacoes().totalTransferencias},
+            Pagamentos de Boleto: ${Conta.agruparTransacoes().totalPagamentosBoleto}
+        `);
     }
     catch (erro) {
         alert(erro.message);
